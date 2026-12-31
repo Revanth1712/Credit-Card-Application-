@@ -59,7 +59,13 @@ public class Application {
         this.customer = customer;
         this.status = ApplicationStatus.PENDING;
     }
-
+    public void recordDecision(ApplicationStatus decision, Integer creditScore,
+                               CardType cardType, BigDecimal creditLimit) {
+        this.status = decision;
+        this.creditScore = creditScore;
+        this.cardType = cardType;
+        this.creditLimit = creditLimit;
+    }
     @PrePersist
     void onCreate() {
         submittedAt = Instant.now();

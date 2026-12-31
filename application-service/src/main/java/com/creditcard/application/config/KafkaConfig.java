@@ -8,6 +8,7 @@ import org.springframework.kafka.config.TopicBuilder;
 import org.springframework.scheduling.annotation.EnableScheduling;
 
 import com.creditcard.application.kafka.ApplicationEventPublisher;
+import com.creditcard.application.kafka.CardApprovalListener;
 
 // Switched off in tests, so they don't need Kafka
 @Configuration
@@ -18,5 +19,10 @@ public class KafkaConfig {
     @Bean
     public NewTopic applicationSubmittedTopic() {
         return TopicBuilder.name(ApplicationEventPublisher.TOPIC).partitions(3).replicas(1).build();
+    }
+
+    @Bean
+    public NewTopic cardApprovedTopic() {
+        return TopicBuilder.name(CardApprovalListener.TOPIC).partitions(3).replicas(1).build();
     }
 }
