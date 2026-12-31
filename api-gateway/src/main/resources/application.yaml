@@ -1,0 +1,40 @@
+spring:
+  application:
+    name: api-gateway
+  cloud:
+    gateway:
+      server:
+        webflux:
+          globalcors:
+            add-to-simple-url-handler-mapping: true
+            cors-configurations:
+              '[/**]':
+                allowed-origins: "${FRONTEND_ORIGIN:http://localhost:5173}"
+                allowed-methods: "GET,POST"
+                allowed-headers: "*"
+          routes:
+            - id: application-service
+              uri: "${APPLICATION_SERVICE_URL:http://localhost:8081}"
+              predicates:
+                - Path=/api/v1/applications/**
+            - id: credit-rating-service
+              uri: "${RATING_SERVICE_URL:http://localhost:8082}"
+              predicates:
+                - Path=/api/v1/credit-scores/**
+            - id: card-activation-service
+              uri: "${CARD_SERVICE_URL:http://localhost:8083}"
+              predicates:
+                - Path=/api/v1/cards/**
+              filters:
+                - StripPrefix=2
+                - PrefixPath=/api
+            - id: pin-setup-service
+              uri: "${PIN_SERVICE_URL:http://localhost:8084}"
+              predicates:
+                - Path=/api/v1/pins/**
+              filters:
+                - StripPrefix=2
+                - PrefixPath=/api
+
+server:
+  port: 8080
