@@ -7,10 +7,12 @@ import ApplicationStatus from "./pages/ApplicationStatus";
 import CreditScore from "./pages/CreditScore";
 import CardDetails from "./pages/CardDetails";
 import PinChange from "./pages/PinChange";
+import Navbar from "./components/Navbar";
 
 function App() {
   return (
     <BrowserRouter>
+      <Navbar />
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/apply" element={<ApplicationForm />} />
