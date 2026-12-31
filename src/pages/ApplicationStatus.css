@@ -1,0 +1,135 @@
+
+.status-page {
+  min-height: 100vh;
+  padding: 60px 20px;
+  background: #f5f7fb;
+}
+
+.status-container {
+  max-width: 700px;
+  margin: 0 auto;
+  background: #ffffff;
+  padding: 40px;
+  border-radius: 16px;
+  box-shadow: 0 5px 25px rgba(0, 0, 0, 0.06);
+}
+
+.status-heading {
+  text-align: center;
+  margin-bottom: 35px;
+}
+
+.status-heading h1 {
+  color: #172554;
+  font-size: 30px;
+  margin-bottom: 10px;
+}
+
+.status-heading p {
+  color: #64748b;
+}
+
+.status-search-form {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 25px;
+}
+
+.status-search-form input {
+  flex: 1;
+  min-width: 0;
+  padding: 13px;
+  border: 1px solid #cbd5e1;
+  border-radius: 7px;
+  font-size: 14px;
+}
+
+.status-search-form input:focus {
+  outline: none;
+  border-color: #2563eb;
+}
+
+.status-search-form button {
+  padding: 13px 22px;
+  background: #1e3a8a;
+  color: white;
+  border: none;
+  border-radius: 7px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.status-search-form button:hover {
+  background: #1d4ed8;
+}
+
+.status-search-form button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.status-message {
+  padding: 15px;
+  background: #eff6ff;
+  color: #1e40af;
+  border-radius: 8px;
+  font-size: 14px;
+  text-align: center;
+}
+
+.status-guide {
+  margin-top: 35px;
+}
+
+.status-guide h2 {
+  font-size: 19px;
+  color: #1e293b;
+  margin-bottom: 18px;
+}
+
+.status-guide-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 0;
+  border-bottom: 1px solid #e2e8f0;
+  color: #475569;
+  font-size: 14px;
+}
+
+.status-dot {
+  width: 10px;
+  height: 10px;
+  flex-shrink: 0;
+  border-radius: 50%;
+}
+
+.pending-dot {
+  background: #eab308;
+}
+
+.approved-dot {
+  background: #16a34a;
+}
+
+.rejected-dot {
+  background: #dc2626;
+}
+
+.documents-dot {
+  background: #2563eb;
+}
+
+@media (max-width: 600px) {
+  .status-container {
+    padding: 24px;
+  }
+
+  .status-heading h1 {
+    font-size: 24px;
+  }
+
+  .status-search-form {
+    flex-direction: column;
+  }
+}
