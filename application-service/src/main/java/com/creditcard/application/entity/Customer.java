@@ -72,7 +72,7 @@ public class Customer {
     }
 
     public Long getId() { return id; }
-    public String getFullName() { return fullName; }
+    public String getCustomerId() { return "CUS" + (1000 + id); }    public String getFullName() { return fullName; }
     public String getEmail() { return email; }
     public String getPhone() { return phone; }
     public EmploymentType getEmploymentType() { return employmentType; }
