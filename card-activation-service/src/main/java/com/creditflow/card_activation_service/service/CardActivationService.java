@@ -72,12 +72,13 @@ public class CardActivationService {
         return toResponse(card);
     }
 
-    public boolean verifyTempPin(String applicationId, String cardNumber, String tempPin) {
-        if (applicationId == null || cardNumber == null || tempPin == null) {
+    public boolean verifyTempPin(String applicationId, String cardNumber, String identityDocumentId, String tempPin) {
+        if (applicationId == null || cardNumber == null || identityDocumentId == null || tempPin == null) {
             return false;
         }
         return repository.findByApplicationId(applicationId)
                 .filter(card -> cardNumber.equals(card.getCardNumber()))
+                .filter(card -> identityDocumentId.equals(card.getIdentityDocumentId()))
                 .filter(card -> card.getPinHash() != null)
                 .map(card -> passwordEncoder.matches(tempPin, card.getPinHash()))
                 .orElse(false);

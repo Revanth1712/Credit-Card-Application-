@@ -1,4 +1,4 @@
-package com.creditflow.card_activation_service.controller;
+﻿package com.creditflow.card_activation_service.controller;
 
 import com.creditflow.card_activation_service.dto.CardResponse;
 import com.creditflow.card_activation_service.service.CardActivationService;
@@ -31,11 +31,12 @@ public class CardActivationController {
     public ResponseEntity<Map<String, Object>> verifyTempPin(@RequestBody Map<String, String> payload) {
         String applicationId = payload.get("applicationId");
         String cardNumber = payload.get("cardNumber");
+        String identityDocumentId = payload.get("identityDocumentId");
         String tempPin = payload.get("tempPin");
 
-        boolean verified = cardActivationService.verifyTempPin(applicationId, cardNumber, tempPin);
+        boolean verified = cardActivationService.verifyTempPin(applicationId, cardNumber, identityDocumentId, tempPin);
         return ResponseEntity.ok(Map.of(
-                "applicationId", applicationId,
+                "applicationId", applicationId != null ? applicationId : "",
                 "verified", verified
         ));
     }

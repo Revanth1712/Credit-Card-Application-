@@ -40,10 +40,11 @@ public class PinSetupService {
         boolean verified = verifyTempPinWithCardService(
                 request.applicationId(),
                 request.cardNumber(),
+                request.identityDocumentId(),
                 request.tempPin()
         );
         if (!verified) {
-            throw new IllegalArgumentException("Invalid applicationId, cardNumber, or temporary PIN");
+            throw new IllegalArgumentException("Invalid applicationId, cardNumber, identityDocumentId, or temporary PIN");
         }
 
         String action = repository.findByApplicationIdOrderByUpdatedAtDesc(request.applicationId()).isEmpty()
@@ -71,12 +72,16 @@ public class PinSetupService {
         return repository.findByApplicationIdOrderByUpdatedAtDesc(applicationId);
     }
 
-    private boolean verifyTempPinWithCardService(String applicationId, String cardNumber, String tempPin) {
+    private boolean verifyTempPinWithCardService(String applicationId,
+                                                 String cardNumber,
+                                                 String identityDocumentId,
+                                                 String tempPin) {
         Map<String, Object> response = restClient.post()
                 .uri("/api/cards/verify-temp-pin")
                 .body(Map.of(
                         "applicationId", applicationId,
                         "cardNumber", cardNumber,
+                        "identityDocumentId", identityDocumentId,
                         "tempPin", tempPin
                 ))
                 .retrieve()

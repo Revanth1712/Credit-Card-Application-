@@ -10,6 +10,9 @@ public record PinSetupRequest(
         @NotBlank(message = "cardNumber is required")
         String cardNumber,
 
+        @NotBlank(message = "identityDocumentId is required")
+        String identityDocumentId,
+
         @NotBlank(message = "tempPin is required")
         @Pattern(regexp = "^\\d{4}$", message = "Temporary PIN must be exactly 4 digits")
         String tempPin,
