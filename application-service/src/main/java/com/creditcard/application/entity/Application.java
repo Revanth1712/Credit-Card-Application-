@@ -5,6 +5,7 @@ import java.time.Instant;
 
 import org.hibernate.annotations.JdbcTypeCode;
 import org.hibernate.type.SqlTypes;
+import org.hibernate.annotations.DynamicUpdate;
 
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
@@ -20,6 +21,7 @@ import jakarta.persistence.PreUpdate;
 import jakarta.persistence.Table;
 
 @Entity
+@DynamicUpdate
 @Table(name = "applications")
 public class Application {
 
@@ -46,6 +48,7 @@ public class Application {
     private BigDecimal creditLimit;
     private Instant submittedAt;
     private Instant updatedAt;
+    private Instant submittedEventSentAt;
 
     protected Application() {
         // required by JPA
