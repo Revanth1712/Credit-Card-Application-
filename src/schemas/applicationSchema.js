@@ -11,7 +11,9 @@ export const applicationSchema = z.object({
   email: z
     .string()
     .trim()
-    .email("Enter a valid email address"),
+    .email("Enter a valid email address")
+    .max(255, "Email is too long")
+    .transform((value) => value.toLowerCase()),
 
   phone: z
     .string()
@@ -23,7 +25,12 @@ export const applicationSchema = z.object({
 
   annualSalary: z
     .number()
-    .positive("Annual salary must be greater than zero"),
+    .positive("Annual salary must be greater than zero")
+    .max(9999999999999.99, "Annual salary is too large")
+    .refine(
+      (value) => Number(value.toFixed(2)) === value,
+      "Annual salary can have at most 2 decimal places"
+    ),
 
   existingCreditCards: z
     .number()
@@ -37,6 +44,11 @@ export const applicationSchema = z.object({
   documentNumber: z
     .string()
     .trim()
-    .min(4, "Enter a valid document number")
-    .max(30, "Document number is too long"),
+    .transform((value) => value.toUpperCase())
+    .pipe(
+      z.string().regex(
+        /^[A-Z0-9-]{4,30}$/,
+        "Document number must contain 4 to 30 letters, digits or hyphens"
+      )
+    ),
 });

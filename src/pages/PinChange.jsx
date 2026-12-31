@@ -1,13 +1,16 @@
+
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { LockKeyhole, ShieldCheck } from "lucide-react";
 
+import api from "../services/api";
 import { pinChangeSchema } from "../schemas/pinChangeSchema";
 import "./PinChange.css";
 
 function PinChange() {
   const [message, setMessage] = useState("");
+  const [isSuccess, setIsSuccess] = useState(false);
 
   const {
     register,
@@ -17,6 +20,7 @@ function PinChange() {
   } = useForm({
     resolver: zodResolver(pinChangeSchema),
     defaultValues: {
+      applicationId: "",
       cardNumber: "",
       firstTimePin: "",
       documentId: "",
@@ -25,12 +29,44 @@ function PinChange() {
     },
   });
 
-  const onSubmit = () => {
-    setMessage(
-      "Your details have been validated. PIN update will be available after backend integration."
-    );
+  const onSubmit = async (data) => {
+    setMessage("");
+    setIsSuccess(false);
 
-    reset();
+    const payload = {
+      applicationId: data.applicationId,
+      cardNumber: data.cardNumber,
+      identityDocumentId: data.documentId,
+      tempPin: data.firstTimePin,
+      newPin: data.newPin,
+      confirmPin: data.confirmPin,
+    };
+
+    try {
+      const response = await api.post("/pins/setup", payload);
+
+      setIsSuccess(true);
+      setMessage(
+        response.data.message || "Your PIN has been set successfully."
+      );
+
+      reset({
+        applicationId: data.applicationId,
+        cardNumber: data.cardNumber,
+        firstTimePin: "",
+        documentId: data.documentId,
+        newPin: "",
+        confirmPin: "",
+      });
+    } catch (error) {
+      setIsSuccess(false);
+
+      setMessage(
+        error.response?.data?.message ||
+        error.response?.data?.error ||
+        "Unable to set your PIN. Please check your details and try again."
+      );
+    }
   };
 
   return (
@@ -49,6 +85,21 @@ function PinChange() {
         </div>
 
         <form onSubmit={handleSubmit(onSubmit)} className="pin-form">
+
+          <div className="pin-field">
+            <label>Application ID</label>
+            <input
+              type="text"
+              placeholder="Enter your application ID"
+              {...register("applicationId")}
+            />
+            {errors.applicationId && (
+              <span className="pin-error">
+                {errors.applicationId.message}
+              </span>
+            )}
+          </div>
+
           <div className="pin-field">
             <label>Card Number</label>
             <input
@@ -68,7 +119,7 @@ function PinChange() {
             <input
               type="password"
               inputMode="numeric"
-              maxLength={6}
+              maxLength={4}
               placeholder="Enter first-time PIN"
               {...register("firstTimePin")}
             />
@@ -98,7 +149,7 @@ function PinChange() {
             <input
               type="password"
               inputMode="numeric"
-              maxLength={6}
+              maxLength={4}
               placeholder="Create a new PIN"
               {...register("newPin")}
             />
@@ -114,7 +165,7 @@ function PinChange() {
             <input
               type="password"
               inputMode="numeric"
-              maxLength={6}
+              maxLength={4}
               placeholder="Confirm your new PIN"
               {...register("confirmPin")}
             />
@@ -131,11 +182,13 @@ function PinChange() {
             disabled={isSubmitting}
           >
             <ShieldCheck size={18} />
-            Set New PIN
+            {isSubmitting ? "Setting PIN..." : "Set New PIN"}
           </button>
 
           {message && (
-            <p className="pin-success">{message}</p>
+            <p className={isSuccess ? "pin-success" : "pin-error"}>
+              {message}
+            </p>
           )}
         </form>
 

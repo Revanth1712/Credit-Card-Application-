@@ -1,7 +1,13 @@
+
 import { z } from "zod";
 
 export const pinChangeSchema = z
   .object({
+    applicationId: z
+      .string()
+      .trim()
+      .min(1, "Application ID is required"),
+
     cardNumber: z
       .string()
       .trim()
@@ -9,7 +15,7 @@ export const pinChangeSchema = z
 
     firstTimePin: z
       .string()
-      .regex(/^\d{4,6}$/, "PIN must contain 4 to 6 digits"),
+      .regex(/^\d{4}$/, "Temporary PIN must contain exactly 4 digits"),
 
     documentId: z
       .string()
@@ -18,11 +24,11 @@ export const pinChangeSchema = z
 
     newPin: z
       .string()
-      .regex(/^\d{4,6}$/, "New PIN must contain 4 to 6 digits"),
+      .regex(/^\d{4}$/, "New PIN must contain exactly 4 digits"),
 
     confirmPin: z
       .string()
-      .regex(/^\d{4,6}$/, "Confirm PIN must contain 4 to 6 digits"),
+      .regex(/^\d{4}$/, "Confirm PIN must contain exactly 4 digits"),
   })
   .refine((data) => data.newPin === data.confirmPin, {
     message: "PINs do not match",

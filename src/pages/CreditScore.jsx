@@ -1,51 +1,82 @@
 
+import { useEffect, useState } from "react";
+import api from "../services/api";
 import "./CreditScore.css";
 
 function CreditScore() {
-  // Temporary display data.
-  // Actual score will come from the backend API.
-  const score = 500;
+  const [score, setScore] = useState(null);
+  const [application, setApplication] = useState(null);
+  const [message, setMessage] = useState("");
+  const [isLoading, setIsLoading] = useState(true);
 
-  const getEligibility = (creditScore) => {
-    switch (creditScore) {
-      case 500:
-        return {
-          card: "Platinum Card",
-          limit: "$40,000",
-          message: "You are eligible for a Platinum Card.",
-        };
+  useEffect(() => {
+    const fetchCreditScore = async () => {
+      const customerId = sessionStorage.getItem("creditCustomerId");
 
-      case 300:
-        return {
-          card: "Gold Card",
-          limit: "$20,000",
-          message: "You are eligible for a Gold Card.",
-        };
+      const savedApplication = sessionStorage.getItem("creditApplication");
 
-      case 150:
-        return {
-          card: "Visa Card",
-          limit: "$10,000",
-          message: "You are eligible for a Visa Card.",
-        };
+      if (savedApplication) {
+        try {
+          setApplication(JSON.parse(savedApplication));
+        } catch {
+          setApplication(null);
+        }
+      }
 
-      case 50:
-        return {
-          card: "Additional Documents Required",
-          limit: "Not available",
-          message: "Please submit additional documents for review.",
-        };
+      if (!customerId) {
+        setMessage(
+          "Please check your application status first to retrieve your credit score."
+        );
+        setIsLoading(false);
+        return;
+      }
 
-      default:
-        return {
-          card: "Not determined",
-          limit: "Not available",
-          message: "Your eligibility could not be determined.",
-        };
+      try {
+        const response = await api.get(
+          `/credit-scores/${encodeURIComponent(customerId)}`
+        );
+
+        setScore(response.data.creditScore);
+      } catch (error) {
+        console.error("Credit score error:", error);
+
+        if (error.response?.status === 404) {
+          setMessage(
+            "Your credit score is not available yet. Please try again later."
+          );
+        } else {
+          setMessage(
+            error.response?.data?.message ||
+            "Unable to retrieve your credit score. Please try again."
+          );
+        }
+      } finally {
+        setIsLoading(false);
+      }
+    };
+
+    fetchCreditScore();
+  }, []);
+
+  const formatCreditLimit = (limit) => {
+    if (limit === null || limit === undefined) {
+      return "Not available";
     }
+
+    return new Intl.NumberFormat("en-IN", {
+      style: "currency",
+      currency: "INR",
+      maximumFractionDigits: 2,
+    }).format(limit);
   };
 
-  const eligibility = getEligibility(score);
+  const eligibility = {
+    card: application?.cardType || "Not assigned",
+    limit: formatCreditLimit(application?.creditLimit),
+    message: application?.status
+      ? `Your application status is ${application.status}.`
+      : "Your card eligibility details are not available yet.",
+  };
 
   return (
     <div className="credit-score-page">
@@ -58,12 +89,20 @@ function CreditScore() {
         <div className="score-card">
           <p className="score-label">Your Current Credit Score</p>
 
-          <h2 className="score-value">{score}</h2>
+          <h2 className="score-value">
+            {isLoading ? "Loading..." : score ?? "--"}
+          </h2>
 
           <p className="score-description">
             Your score determines your credit card eligibility.
           </p>
         </div>
+
+        {message && (
+          <div className="score-note" role="alert">
+            {message}
+          </div>
+        )}
 
         <div className="eligibility-card">
           <h2>Credit Card Eligibility</h2>
@@ -81,9 +120,11 @@ function CreditScore() {
           </div>
         </div>
 
-        <div className="score-note">
-          {eligibility.message}
-        </div>
+        {!message && !isLoading && (
+          <div className="score-note">
+            {eligibility.message}
+          </div>
+        )}
       </div>
     </div>
   );
