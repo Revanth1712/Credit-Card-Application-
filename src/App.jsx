@@ -8,6 +8,7 @@ import CreditScore from "./pages/CreditScore";
 import CardDetails from "./pages/CardDetails";
 import PinChange from "./pages/PinChange";
 import Navbar from "./components/Navbar";
+import Footer from "./components/Footer";
 
 function App() {
   return (
@@ -21,6 +22,7 @@ function App() {
         <Route path="/card-details" element={<CardDetails />} />
         <Route path="/pin-change" element={<PinChange />} />
       </Routes>
+      <Footer />
     </BrowserRouter>
   );
 }
