@@ -1,0 +1,134 @@
+.pin-page {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 40px 20px;
+  background: #f4f6fb;
+}
+
+.pin-container {
+  width: 100%;
+  max-width: 500px;
+  padding: 35px;
+  background: white;
+  border-radius: 16px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+}
+
+.pin-heading {
+  text-align: center;
+  margin-bottom: 28px;
+}
+
+.pin-icon {
+  display: inline-flex;
+  padding: 14px;
+  border-radius: 50%;
+  color: #fff;
+  background: #142d5c;
+  margin-bottom: 12px;
+}
+
+.pin-heading h1 {
+  color: #142d5c;
+  font-size: 27px;
+  margin-bottom: 8px;
+}
+
+.pin-heading p {
+  color: #6b7280;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.pin-form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.pin-field {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.pin-field label {
+  font-size: 14px;
+  font-weight: 600;
+  color: #263449;
+}
+
+.pin-field input {
+  width: 100%;
+  padding: 13px 14px;
+  border: 1px solid #d5dbe5;
+  border-radius: 8px;
+  outline: none;
+  font-size: 14px;
+}
+
+.pin-field input:focus {
+  border-color: #315da8;
+  box-shadow: 0 0 0 3px rgba(49, 93, 168, 0.1);
+}
+
+.pin-error {
+  color: #dc2626;
+  font-size: 12px;
+}
+
+.pin-submit {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 9px;
+  padding: 14px;
+  border: none;
+  border-radius: 8px;
+  background: #142d5c;
+  color: white;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  margin-top: 5px;
+}
+
+.pin-submit:hover {
+  background: #23477f;
+}
+
+.pin-submit:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.pin-success {
+  color: #15803d;
+  background: #f0fdf4;
+  padding: 12px;
+  border-radius: 8px;
+  font-size: 13px;
+  text-align: center;
+}
+
+.pin-security {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 7px;
+  color: #6b7280;
+  font-size: 12px;
+  margin-top: 24px;
+}
+
+@media (max-width: 480px) {
+  .pin-container {
+    padding: 25px 18px;
+  }
+
+  .pin-heading h1 {
+    font-size: 23px;
+  }
+}

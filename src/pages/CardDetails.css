@@ -1,0 +1,143 @@
+
+.card-details-page {
+  min-height: 100vh;
+  padding: 60px 20px;
+  background: #f5f7fb;
+}
+
+.card-details-container {
+  max-width: 850px;
+  margin: 0 auto;
+}
+
+.card-details-heading {
+  text-align: center;
+  margin-bottom: 35px;
+}
+
+.card-details-heading h1 {
+  color: #172554;
+  font-size: 30px;
+  margin-bottom: 10px;
+}
+
+.card-details-heading p {
+  color: #64748b;
+}
+
+.bank-card {
+  max-width: 480px;
+  min-height: 260px;
+  margin: 0 auto 35px;
+  padding: 30px;
+  border-radius: 18px;
+  color: white;
+  background: linear-gradient(135deg, #172554, #1e40af, #2563eb);
+  box-shadow: 0 15px 30px rgba(30, 64, 175, 0.25);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.bank-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.bank-card-brand {
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.bank-card-chip {
+  width: 42px;
+  height: 32px;
+  border-radius: 6px;
+  background: linear-gradient(135deg, #fef3c7, #d4af37);
+}
+
+.bank-card-number {
+  font-size: 22px;
+  letter-spacing: 3px;
+  margin: 25px 0;
+}
+
+.bank-card-bottom {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+}
+
+.bank-card-label {
+  font-size: 10px;
+  opacity: 0.75;
+  margin-bottom: 5px;
+}
+
+.bank-card-value {
+  font-size: 13px;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.card-info {
+  background: white;
+  padding: 30px;
+  border-radius: 16px;
+  box-shadow: 0 5px 25px rgba(0, 0, 0, 0.06);
+}
+
+.card-info h2 {
+  color: #172554;
+  margin-bottom: 22px;
+  font-size: 21px;
+}
+
+.card-info-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 22px;
+}
+
+.card-info-item p {
+  color: #64748b;
+  font-size: 13px;
+  margin-bottom: 7px;
+}
+
+.card-info-item h3 {
+  color: #1e293b;
+  font-size: 16px;
+}
+
+.card-approval-message {
+  margin-top: 25px;
+  padding: 15px;
+  background: #ecfdf5;
+  color: #047857;
+  border-radius: 8px;
+  font-size: 14px;
+  text-align: center;
+}
+
+@media (max-width: 600px) {
+  .bank-card {
+    min-height: 230px;
+    padding: 22px;
+  }
+
+  .bank-card-number {
+    font-size: 17px;
+    letter-spacing: 2px;
+  }
+
+  .card-info-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .card-info {
+    padding: 22px;
+  }
+}
