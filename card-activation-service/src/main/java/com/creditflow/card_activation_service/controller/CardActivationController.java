@@ -1,5 +1,4 @@
 ﻿package com.creditflow.card_activation_service.controller;
-
 import com.creditflow.card_activation_service.dto.CardResponse;
 import com.creditflow.card_activation_service.service.CardActivationService;
 import org.springframework.http.ResponseEntity;
