@@ -4,7 +4,7 @@ import jakarta.persistence.*;
 import java.time.LocalDateTime;
 
 @Entity
-@Table(name = "pin_audit_logs")
+@Table(name = "audit_logs")
 public class PinAudit {
 
     @Id
