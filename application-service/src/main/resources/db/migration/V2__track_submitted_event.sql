@@ -1,0 +1,1 @@
+ALTER TABLE applications ADD COLUMN submitted_event_sent_at DATETIME(6) NULL;
